@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para ti 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#f8c8d8;
+    font-family: 'Segoe UI', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:2rem;
+    color:#4a1f2f;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    margin-bottom:20px;
+    font-size:1rem;
+    color:#4a1f2f;
+    opacity:0.7;
+}
+
+/* SOBRE */
+.envelope{
+    width:300px;
+    height:200px;
+    position:relative;
+    cursor:pointer;
+}
+
+.top-flap{
+    width:100%;
+    height:100%;
+    background:#f3a8b8;
+    clip-path:polygon(0 0,100% 0,50% 55%);
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:3;
+    transition:transform .6s ease;
+    transform-origin:top;
+}
+
+.body{
+    width:100%;
+    height:100%;
+    background:#f7d6df;
+    position:absolute;
+    bottom:0;
+    left:0;
+    z-index:1;
+}
+
+.heart-seal{
+    position:absolute;
+    top:48%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:4;
+    font-size:1.8rem;
+    transition:opacity .4s ease;
+}
+
+/* CARTA (oculta inicialmente) */
+.letter{
+    width:280px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:110%; /* OCULTA */
+    max-height:300px;
+    overflow-y:auto;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    opacity:0;
+    transition:top .7s ease, opacity .7s ease;
+    z-index:0;
+}
+
+/* SOBRE ABIERTO */
+.open .top-flap{
+    transform:rotateX(180deg);
+}
+
+.open .heart-seal{
+    opacity:0;
+}
+
+.open .letter{
+    top:-20%;   /* SALE DESDE ADENTRO */
+    opacity:1;
+    z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Para ti, mi amor 💗</h1>
+    <p class="subtitle">Toca el sobre para abrir tu carta.</p>
+
+    <div class="envelope" id="sobre">
+        <div class="top-flap"></div>
+        <div class="body"></div>
+        <div class="heart-seal">💌</div>
+
+        <div class="letter">
+Mi amor,
+
+Antes de que te subas a ese avión, quiero dejarte algo que viaje contigo sin ocupar espacio.
+Quiero darte un abrazo en palabras, uno que puedas abrir cuando lo necesites, uno que no te presione, uno que te acompañe sin ruido.
+
+Mi vida, estoy tan orgullosa de ti.
+De tu valentía.
+De tu forma de caminar hacia lo desconocido.
+De cómo tomas decisiones que te hacen crecer, aunque den un poquito de nervio.
+
+Quiero que disfrutes, que respires aire nuevo, que te sorprendas, que te rías sola, que te sientas libre.
+
+Yo voy contigo en otra forma.
+En esa forma tuya donde me guardas, donde me piensas de vez en cuando sin querer, 
+yo no necesito recordatorios constantes, necesito que seas feliz.
+
+Mi amor, quiero que tengas días que no te quepan en palabras.
+Quiero que regreses llena, no cansada.
+Quiero que vivas por ti.
+
+Y aquí voy a estar.
+No desde la ansiedad, sino desde el amor tranquilo que te tengo.
+Ese amor que aprendió a confiar.
+
+Ve, mi niña.
+El mundo te espera.
+
+Siempre tuya,  
+Dia.
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("sobre").addEventListener("click", function(){
+    this.classList.toggle("open");
+});
+</script>
+
+</body>
+</html>
+
